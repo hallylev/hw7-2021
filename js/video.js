@@ -59,15 +59,25 @@ window.addEventListener("load", function() {
 
 	});
 
-	document.querySelector("#slider").addEventListener("click", function() {
-		var slider = document.querySelector("slider");
-		var output = document.querySelector("volume");
-		output.innerHTML = slider.value  + "%"; 
-
-		//video.volume = output.innerHTML  
-
+	document.querySelector("#slider").addEventListener("change", function() {
+		var output = document.querySelector("#volume");
+		console.log(this.value); 
+		output.innerHTML = this.value  + "%"; 
+		video.volume = this.value / 100; 
 		
-	});  
+	});   
+
+	document.querySelector("#vintage").addEventListener("click", function() { 
+		var element = document.querySelector("#player1");
+  		element.classList.add("oldSchool"); 
+		console.log("Old school")
+	}); 
+
+	document.querySelector("#orig").addEventListener("click", function() { 
+		var element = document.querySelector("#player1");
+  		element.classList.remove("oldSchool"); 
+		console.log("Original")
+	});
 
 
 });
